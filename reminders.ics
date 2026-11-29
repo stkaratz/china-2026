@@ -1,0 +1,292 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//China 2026//Trip reminders//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:China 2026 reminders
+BEGIN:VEVENT
+UID:china2026-probiotics-r2@trip
+DTSTAMP:20261129T120000Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+TRANSP:TRANSPARENT
+SUMMARY:China: start taking the probiotics
+DESCRIPTION:One week before you fly. Take them every day and keep going thr
+ ough the trip.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Start the probiotics today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:china2026-panda-check-r2@trip
+DTSTAMP:20261129T120000Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+TRANSP:TRANSPARENT
+SUMMARY:China: check the Panda Base pre-booking
+DESCRIPTION:Pre-booked on Trip.com for Wed 23 Dec\, West Gate. The official
+  tickets open today\, so the order should change to "confirmed".\nNot conf
+ irmed by tonight (Beijing time)? Cancel it and book directly: WeChat mini 
+ program 成都大熊猫繁育研究基地 or panda.org.cn. Passports neede
+ d.\nIgnore the older "book Giant Panda Base" reminder for today.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Is the Panda Base order on Trip.com confirmed?
+TRIGGER:PT12H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:china2026-terra-check-r2@trip
+DTSTAMP:20261129T120000Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+TRANSP:TRANSPARENT
+SUMMARY:China: check the Terracotta Warriors booking
+DESCRIPTION:Booked on Trip.com for Mon 21 Dec. The official tickets open to
+ day\, so the order should show a ticket or an entry code.\nNothing by toni
+ ght (Beijing time)? Cancel it and book on the official site or WeChat 秦
+ 始皇帝陵博物院. No tickets at the gate.\nIgnore the older "book Ter
+ racotta Warriors" reminder for today.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Does the Terracotta order on Trip.com show a ticket?
+TRIGGER:PT12H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:china2026-fly-out-r2@trip
+DTSTAMP:20261129T120000Z
+DTSTART:20261215T170000Z
+DTEND:20261216T015500Z
+SUMMARY:Flight Copenhagen → Beijing
+DESCRIPTION:Departs 18:00 Copenhagen\, lands 09:55 Beijing on Wed 16 Dec.\n
+ Passports! Then DiDi to Manxin Mansion: the address is in the app (Trip > 
+ Hotels).
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tomorrow: fly to Beijing at 18:00. Pack the passports.
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flight to Beijing at 18:00: time to leave for the airport
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:china2026-wall-eve-r2@trip
+DTSTAMP:20261129T120000Z
+DTSTART:20261217T120000Z
+DTEND:20261217T121500Z
+SUMMARY:Schedule tomorrow's DiDi for 05:50
+DESCRIPTION:In DiDi tap 预约 (Schedule): pick-up on Jiugulou Street (旧
+ 鼓楼大街) by the hotel\, destination 东直门地铁站C口\, 05:50.\n
+ Set an alarm for 05:15 and lay out warm clothes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Schedule tomorrow's 05:50 DiDi to Dongzhimen Exit C
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:china2026-wall-r2@trip
+DTSTAMP:20261129T120000Z
+DTSTART:20261217T222000Z
+DTEND:20261217T223000Z
+SUMMARY:Great Wall: meet at Dongzhimen Exit C (06:20)
+DESCRIPTION:Beijing Mubus guide at Dongzhimen metro\, Exit C (东直门地
+ 铁站C口). 06:25 is the latest.\nDiDi at 05:50 from Jiugulou Street (abo
+ ut 15 min). Backup: metro Line 2 from Guloudajie\, 3 stops\, leave by 05:4
+ 0.\nBring both passports. Hat\, gloves\, hand warmers.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Get up: Great Wall meeting at 06:20
+TRIGGER:-PT65M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Leave now: DiDi to Dongzhimen Exit C (东直门地铁站C口)
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:china2026-sat19-r2@trip
+DTSTAMP:20261129T120000Z
+DTSTART:20261219T000000Z
+DTEND:20261219T090000Z
+SUMMARY:Mausoleum → Tiananmen → Forbidden City
+DESCRIPTION:Mausoleum opens 08:00: queue from about 07:30 at the north entr
+ ance with only your passports\, no bags.\nThen Tiananmen Square\, then the
+  Forbidden City on the afternoon slot.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Leave for the Mao Mausoleum: passports\, no bags
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:china2026-go-bj-r2@trip
+DTSTAMP:20261129T120000Z
+DTSTART:20261220T003000Z
+DTEND:20261220T015500Z
+SUMMARY:Leave for Beijing West (G365 at 09:55)
+DESCRIPTION:Train G365 09:55 → Xi'an North 14:05. DiDi Premier for the su
+ itcases (32–62 min)\, or metro Line 8 then Line 7 (48 min).\nBe inside t
+ he station 30–45 min before departure.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:In 30 min: leave for Beijing West
+TRIGGER:-PT30M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Leave now for Beijing West (G365 at 09:55)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:china2026-terra-day-r2@trip
+DTSTAMP:20261129T120000Z
+DTSTART:20261220T233000Z
+DTEND:20261221T080000Z
+SUMMARY:Terracotta Warriors: leave at 07:30
+DESCRIPTION:About 1 h east by DiDi (秦始皇帝陵博物院). Be there for
+  the 08:30 opening and see Pit 1 first\, before the tour buses.\nBring bot
+ h passports.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:In 30 min: leave for the Terracotta Warriors
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:china2026-go-xa-r2@trip
+DTSTAMP:20261129T120000Z
+DTSTART:20261222T020000Z
+DTEND:20261222T032500Z
+SUMMARY:Leave for Xi'an North (G321 at 11:25)
+DESCRIPTION:Train G321 11:25 → Chengdu East 14:30. DiDi 34–55 min\, or 
+ metro Line 2 from Bell Tower (43 min).
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:In 30 min: leave for Xi'an North
+TRIGGER:-PT30M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Leave now for Xi'an North (G321 at 11:25)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:china2026-panda-day-r2@trip
+DTSTAMP:20261129T120000Z
+DTSTART:20261222T225500Z
+DTEND:20261223T030000Z
+SUMMARY:Giant pandas: leave at 06:55 for the West Gate
+DESCRIPTION:DiDi to 成都大熊猫繁育研究基地西门 (about 16 km\, 
+ 25 min at that hour). Be at the West Gate by 07:30\; it opens 08:00.\nHead
+  straight up to the adult enclosures and the nursery: the pandas are activ
+ e until about 10:00. Passports.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Get up: pandas\, leave at 06:55
+TRIGGER:-PT40M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Leave now: DiDi to the Panda Base West Gate
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:china2026-go-cd-r2@trip
+DTSTAMP:20261129T120000Z
+DTSTART:20261224T004500Z
+DTEND:20261224T020500Z
+SUMMARY:Leave for Chengdu East (D1807 at 10:05)
+DESCRIPTION:Train D1807 10:05 → Yangshuo 16:35. Metro Line 2 from People'
+ s Park (31 min) is the safe choice in the morning rush\; DiDi about 37 min
+ .
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:In 30 min: leave for Chengdu East
+TRIGGER:-PT30M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Leave now for Chengdu East (D1807 at 10:05)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:china2026-car-ys-r2@trip
+DTSTAMP:20261129T120000Z
+DTSTART:20261226T120000Z
+DTEND:20261226T121500Z
+SUMMARY:Arrange tomorrow's car to Yangshuo station
+DESCRIPTION:Ask the hotel\, or pre-book a DiDi Premier for 09:45. The drive
+  takes about 55 min.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Arrange tomorrow's 09:45 car to Yangshuo station
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:china2026-go-ys-r2@trip
+DTSTAMP:20261129T120000Z
+DTSTART:20261227T014500Z
+DTEND:20261227T032500Z
+SUMMARY:Leave for Yangshuo station (G2929 at 11:25)
+DESCRIPTION:Train G2929 11:25 → Shenzhen North 14:04. Car about 55 min.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:In 30 min: leave for Yangshuo station
+TRIGGER:-PT30M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Leave now for Yangshuo station (G2929 at 11:25)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:china2026-hk-cross-r2@trip
+DTSTAMP:20261129T120000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+TRANSP:TRANSPARENT
+SUMMARY:Cross into Hong Kong at Luohu
+DESCRIPTION:DiDi 16 min to 罗湖口岸(出境)\, cross the border on foot 
+ (allow 30–60 min)\, MTR East Rail from Lo Wu to Hung Hom (about 40 min)\
+ , short taxi to the hotel.\nNothing to book.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Today: on to Hong Kong via Luohu
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:china2026-airport-r2@trip
+DTSTAMP:20261129T120000Z
+DTSTART:20261231T120000Z
+DTEND:20261231T151500Z
+SUMMARY:Leave for the airport (flight 23:15)
+DESCRIPTION:Airport Express from Kowloon Station\; avoid taxis tonight (roa
+ ds near the harbour close for the fireworks). Be at the airport by about 2
+ 0:45.\nFlight 23:15 to Istanbul\, then 08:20 to Copenhagen.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:In 1 hour: collect the bags and leave for the airport
+TRIGGER:-PT60M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Leave now: Airport Express from Kowloon Station
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
