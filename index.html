@@ -20,6 +20,7 @@ img { max-width: 100%; }
 [hidden] { display: none !important; }
 </style>
 <title>China 2026</title>
+<meta name="claude:search" content="A phone-style travel companion for a December 2026 trip through China: Beijing, Xi'an, Chengdu, Yangshuo, Shenzhen and Hong Kong. It holds the day plan, bookings to make, train tickets with a step-by-step station guide, hotels, restaurants, a map, weather and practical tools such as phrases, money and emergency numbers. It looks like a native iOS app with a floating tab bar. Also called a trip planner or itinerary app.">
 <script>
 // Appearance (About > Appearance): "light" or "dark" forces that look; anything else follows the phone.
 (function () {
@@ -316,6 +317,7 @@ td.st .maps { margin-top: 6px; }
 .wx-city .wx-hl { grid-area: hl; font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .wx-city .wx-lab { grid-area: lab; font-size: 0.72rem; color: var(--muted); text-align: right; }
 .wx-city.typ svg, .wx-day.typ svg { color: var(--muted); }
+.wx-city.old b { color: var(--muted); }
 .wx svg, .wx-city svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .wx-days { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .wx-days::-webkit-scrollbar { display: none; }
@@ -1520,6 +1522,8 @@ html.bs-open, html.bs-open body { overflow: hidden; }
 .em-l { flex: 1; display: flex; flex-direction: column; }
 .em-l b { font-size: 0.95rem; }
 .em-l small { font-size: 0.76rem; color: var(--muted); }
+.em-num { font: 700 1.08rem var(--f-display); font-variant-numeric: tabular-nums; margin: 1px 0 2px; }
+.em-long .em-l b { font-size: 0.86rem; color: var(--muted); font-weight: 600; }
 .em-row svg { width: 20px; height: 20px; fill: none; stroke: #d92d20; stroke-width: 1.9; stroke-linejoin: round; }
 /* Big text for showing people */
 .show { position: fixed; inset: 0; z-index: 3500; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: calc(env(safe-area-inset-top, 0px) + 20px) 22px calc(env(safe-area-inset-bottom, 0px) + 20px); background: #fff; color: #111; text-align: center; opacity: 0; transition: opacity 0.2s; cursor: pointer; }
@@ -1723,7 +1727,60 @@ html.pc-open .map-chips { opacity: 0; transform: translateY(12px); pointer-event
 .tk-flag.fb { background: var(--bg); color: var(--muted); }
 .tk-opt { display: grid; grid-template-columns: auto auto auto 1fr auto; align-items: center; gap: 10px; padding: 12px 18px 4px; font-variant-numeric: tabular-nums; }
 .tk-role { font-size: 0.64rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; background: var(--jade); color: #fff; }
-.tk-opt.bk .tk-role { background: var(--line); color: var(--ink); }
+.tk-opt.bk .tk-role, .tk-opt.alt .tk-role { background: var(--line); color: var(--ink); }
+.tk-sale.booked { color: var(--ink); }
+.tk-opt.got { grid-template-columns: auto auto 1fr auto; padding-top: 14px; }
+.tk-opt.got .tk-no { font-size: 1.15rem; }
+/* At the station: numbered steps. */
+.rail-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; counter-reset: rail; }
+.rail-steps > li { position: relative; counter-increment: rail; padding: 14px 16px 16px; background: var(--surface); border-radius: 20px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.05); }
+.rail-steps > li::before { content: counter(rail); position: absolute; left: 16px; top: 14px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--jade-soft); color: var(--jade); font: 800 0.92rem var(--f-display); }
+.rail-steps h3 { margin: 0 0 8px; padding-left: 40px; min-height: 30px; font-size: 1.02rem; line-height: 1.3; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.rail-steps h3 .zh { font-size: 0.92rem; font-weight: 500; color: var(--muted); }
+.rail-steps p { margin: 0; font-size: 0.9rem; line-height: 1.5; }
+.rail-steps p .zh { white-space: nowrap; }
+.rail-steps p + p, .rail-steps p + ul, .rail-steps p + div, .rail-steps div + p { margin-top: 7px; }
+.rail-steps p.muted { font-size: 0.82rem; }
+.rail-key { display: flex; flex-wrap: wrap; gap: 6px; }
+.rail-w { display: inline-flex; align-items: baseline; gap: 7px; min-height: 34px; padding: 5px 11px; border: 0; border-radius: 11px; background: var(--bg); color: var(--ink); font: inherit; cursor: pointer; }
+.rail-w .zh { font-size: 0.98rem; font-weight: 600; }
+.rail-w small { font-size: 0.76rem; color: var(--muted); }
+.fold .rail-w { background: var(--bg); }
+.rail-board { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.rail-board > div { display: flex; flex-direction: column; gap: 1px; padding: 8px 11px; border-radius: 12px; background: #10231d; color: #f2c14e; }
+.rail-board > div.go { color: #5fe3a1; }
+.rail-board > div.no { color: #ff8a7a; }
+.rail-board .zh { font-size: 0.98rem; font-weight: 700; letter-spacing: 0.04em; }
+.rail-board small { font-size: 0.72rem; line-height: 1.3; color: rgb(255 255 255 / 0.72); }
+.rail-trains { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; }
+.rail-trains li { display: flex; gap: 10px; align-items: baseline; }
+.rail-trains b { flex: none; min-width: 3.4em; font: 800 0.82rem var(--f-mono); }
+.rail-trains span { color: var(--muted); }
+.rail-ask { background: var(--surface); border-radius: 20px; overflow: hidden; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.05); }
+.rail-ask h3 { margin: 0; padding: 13px 16px 5px; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.rail-q { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%; padding: 10px 16px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 0.9rem; text-align: left; cursor: pointer; }
+.rail-q + .rail-q { border-top: 0.5px solid var(--line); }
+.rail-q .zh { font-size: 1.02rem; font-weight: 600; color: var(--jade); }
+.rail-st { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; line-height: 1.45; }
+.rail-st b { display: block; }
+details.howto p.muted { font-size: 0.8rem; margin: 0; }
+details.howto { border-radius: 18px; }
+.tk-paid { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 8px; border-radius: 99px; background: var(--jade); color: #fff; font-weight: 700; font-size: 0.76rem; }
+.tk-paid svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.tk-seat { padding: 6px 18px 10px; font-size: 0.82rem; color: var(--muted); }
+.tk-seat b, .tk-was b { color: var(--ink); }
+.tk-was { padding: 0 18px 2px; font-size: 0.82rem; color: var(--muted); }
+.tk-more { border-top: 0.5px solid var(--line); }
+.tk-more > summary { padding: 13px 18px; font-size: 0.86rem; color: var(--jade); }
+.tk-more[open] { padding-bottom: 10px; }
+/* Fold-away blocks (details): no marker, a chevron on the right that turns when open. */
+.fold > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: ""; flex: none; width: 7px; height: 7px; margin: -3px 4px 0 0; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform 0.2s; opacity: 0.7; }
+.fold[open] > summary::after { transform: rotate(-135deg); margin-top: 3px; }
+.fold > summary:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; border-radius: 6px; }
+details.howto > summary { font-size: 0.92rem; }
+details.howto[open] > summary { margin-bottom: 10px; }
 .tk-no { font: 800 1.05rem var(--f-mono); }
 .tk-t { font: 700 1.05rem var(--f-display); }
 .tk-line { position: relative; height: 1px; background: repeating-linear-gradient(90deg, var(--muted) 0 4px, transparent 4px 8px); opacity: 0.6; }
@@ -2113,15 +2170,15 @@ p.sug { margin-top: 8px; }
       <div class="book-row">
         <div class="date"><b>6 Dec</b>Sunday</div>
         <div class="body">
-          <h3><span class="kind train">Train</span>Beijing → Xi'an, for Sun 20 Dec</h3>
-          <div class="meta"><span><b>G365</b> 09:55 → 14:05 · backup <b>G353</b></span><span>Beijingxi → Xianbei</span><span>12306</span></div>
+          <h3><span class="kind train">Train</span>Beijing → Xi'an, for Sun 20 Dec <span class="chip move">booked</span></h3>
+          <div class="meta"><span><b>G365</b> 09:55 → 14:05</span><span>Beijingxi → Xianbei</span><span>12306</span></div>
         </div>
       </div>
       <div class="book-row">
         <div class="date"><b>8 Dec</b>Tuesday</div>
         <div class="body">
-          <h3><span class="kind train">Train</span>Xi'an → Chengdu, for Tue 22 Dec</h3>
-          <div class="meta"><span><b>G321</b> 11:25 → 14:30 · backup <b>G1839</b></span><span>Xianbei → Chengdudong</span><span>12306</span></div>
+          <h3><span class="kind train">Train</span>Xi'an → Chengdu, for Tue 22 Dec <span class="chip move">booked</span></h3>
+          <div class="meta"><span><b>D1925</b> 10:55 → 14:35</span><span>Xianbei → Chengdudong</span><span>12306</span></div>
         </div>
       </div>
       <div class="book-row">
@@ -2141,8 +2198,8 @@ p.sug { margin-top: 8px; }
       <div class="book-row">
         <div class="date"><b>10 Dec</b>Thursday</div>
         <div class="body">
-          <h3><span class="kind train">Train</span>Chengdu → Yangshuo, for Thu 24 Dec <span class="chip tbd">only 2 trains</span></h3>
-          <div class="meta"><span><b>D1807</b> 10:05 → 16:35 · backup <b>D1822</b></span><span>Chengdudong → Yangshuo</span><span>Be online at release time · if sold out, join the waitlist at once</span></div>
+          <h3><span class="kind train">Train</span>Chengdu → Yangshuo, for Thu 24 Dec <span class="chip move">booked</span></h3>
+          <div class="meta"><span><b>D1807</b> 10:05 → 16:35</span><span>Chengdudong → Yangshuo</span><span>12306</span></div>
         </div>
       </div>
       <div class="book-row">
@@ -2352,7 +2409,7 @@ p.sug { margin-top: 8px; }
     <div class="days">
       <div class="day">
         <div class="date">20 Dec<span class="dow">Sun</span></div>
-        <div class="body"><h3>Beijing → Xi'an <span class="chip move">travel day</span></h3><p class="muted"><b>G365</b> Beijing West 09:55 → Xi'an North 14:05 (backup G353, 12:55 → 17:08). Leave the hotel around 08:30.</p></div>
+        <div class="body"><h3>Beijing → Xi'an <span class="chip move">travel day</span></h3><p class="muted"><b>G365</b> Beijing West 09:55 → Xi'an North 14:05 (booked). Leave the hotel around 08:30.</p></div>
       </div>
       <div class="day">
         <div class="date">21 Dec<span class="dow">Mon</span></div>
@@ -2366,7 +2423,7 @@ p.sug { margin-top: 8px; }
     <div class="days">
       <div class="day">
         <div class="date">22 Dec<span class="dow">Tue</span></div>
-        <div class="body"><h3>Xi'an → Chengdu <span class="chip move">travel day</span></h3><p class="muted"><b>G321</b> Xi'an North 11:25 → Chengdu East 14:30 (backup G1839, 11:30 → 14:58). Leave the hotel around 10:00.</p></div>
+        <div class="body"><h3>Xi'an → Chengdu <span class="chip move">travel day</span></h3><p class="muted"><b>D1925</b> Xi'an North 10:55 → Chengdu East 14:35 (booked). Leave the hotel around 09:30.</p></div>
       </div>
       <div class="day">
         <div class="date">23 Dec<span class="dow">Wed</span></div>
@@ -2380,7 +2437,7 @@ p.sug { margin-top: 8px; }
     <div class="days">
       <div class="day">
         <div class="date">24 Dec<span class="dow">Thu</span></div>
-        <div class="body"><h3>Chengdu → Yangshuo <span class="chip move">travel day</span></h3><p class="muted"><b>D1807</b> Chengdu East 10:05 → Yangshuo 16:35 (backup D1822, 07:41 → 15:16). Then about 55 min by car to the hotel. Leave the Chengdu hotel around 08:45.</p></div>
+        <div class="body"><h3>Chengdu → Yangshuo <span class="chip move">travel day</span></h3><p class="muted"><b>D1807</b> Chengdu East 10:05 → Yangshuo 16:35 (booked). Then about 55 min by car to the hotel. Leave the Chengdu hotel around 08:45.</p></div>
       </div>
       <div class="day">
         <div class="date">25 Dec<span class="dow">Fri</span></div>
@@ -2639,22 +2696,25 @@ p.sug { margin-top: 8px; }
     <div class="large"><h1>Transit</h1><p class="lead">Trains, stations, traffic and DiDi</p></div>
     <nav class="seg" aria-label="Transit sections">
       <button type="button" data-go="trainguide">Trains</button>
+      <button type="button" data-go="boarding">Boarding</button>
       <button type="button" data-go="stations">Stations</button>
       <button type="button" data-go="traffic">Traffic</button>
       <button type="button" data-go="didi">DiDi</button>
     </nav>
     <div class="pane-body">
 <section class="stop" aria-labelledby="trainguide">
-    <div class="stop-head"><h2 id="trainguide">Train tickets</h2><span class="nights">main + backup for each leg</span></div>
-    <div class="howto">
+    <div class="stop-head"><h2 id="trainguide">Train tickets</h2><span class="nights">3 of 4 booked</span></div>
+    <details class="howto fold">
+      <summary>How to book a train on 12306</summary>
       <ol>
         <li><b>Open 12306</b> copies the <b>From</b> station and opens the app. Tap From, paste, pick the station. Then come back, tap the <b>To</b> station name (it copies) and paste it in To. Pick the date.</li>
         <li><b>12306 website, pre-filled</b> opens the search with From, To and the date already set. On iPhone it opens the Chinese desktop site in Safari (pinch to zoom). Log in with the same account; tickets bought there show up in the app too.</li>
         <li>Tap the train number, then the class: <b>second-class seat</b>, <b>first class seat</b> or <b>business class seat</b>. Use <b>Copy</b> to paste the train number into search.</li>
         <li>Window seats are <b>A</b> and <b>F</b>; pick D + F (or A + B) to sit together.</li>
         <li>Sold out? Tap <b>Waitlist</b> (候补) on the main train straight away, then book the backup.</li>
+        <li>Pay inside the app. The order then shows under <b>Orders</b>, <b>Paid</b>, with the carriage and seat. Nothing to print or collect.</li>
       </ol>
-    </div>
+    </details>
     <div class="tks">
     <article class="tk" id="tk-bj">
       <div class="tk-top">
@@ -2662,15 +2722,21 @@ p.sug { margin-top: 8px; }
         <div class="tk-mid"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="3.5" width="11" height="12" rx="2.5"/><path d="M6.5 10h11M9.5 19.5l1.3-4M14.5 19.5l-1.3-4"/></svg><span>Sun 20 Dec</span></div>
         <div class="tk-end r"><b>Xi'an</b><button type="button" class="tk-st zh" data-copy="西安北" aria-label="Copy 西安北">西安北<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg></button><button type="button" class="tk-code" data-copy="Xianbei" aria-label="Copy Xianbei">Xianbei<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg></button></div>
       </div>
-      <div class="tk-sale"><span>Sale opens <b>Sun 6 Dec</b></span><span class="tk-count" data-open="2026-12-06"></span></div>
-      <div class="tk-opt main"><span class="tk-role">Main</span><b class="tk-no">G365</b><span class="tk-t">09:55</span><span class="tk-line"><i>4h 10m</i></span><span class="tk-t">14:05</span></div>
-      <div class="tk-fares"><span>2nd <b>¥587</b></span><span>1st <b>¥939</b></span><span>Business <b>¥1,945</b></span><button type="button" class="tk-copy" data-copy="G365">Copy G365</button></div>
-      <div class="tk-opt bk"><span class="tk-role">Backup</span><b class="tk-no">G353</b><span class="tk-t">12:55</span><span class="tk-line"><i>4h 13m</i></span><span class="tk-t">17:08</span></div>
-      <div class="tk-fares"><span>2nd <b>¥618</b></span><span>1st <b>¥988</b></span><span>Business <b>¥1,945</b></span><button type="button" class="tk-copy" data-copy="G353">Copy G353</button></div>
+      <div class="tk-sale booked"><span class="tk-paid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Booked</span><span>Paid in the 12306 app</span></div>
+      <div class="tk-opt main got"><b class="tk-no">G365</b><span class="tk-t">09:55</span><span class="tk-line"><i>4h 10m</i></span><span class="tk-t">14:05</span></div>
+      <p class="tk-seat">Carriage and seat: 12306 app, <b>Orders</b>, <b>Paid</b>. There is no paper ticket: the passport you booked with is the ticket.</p>
       <div class="tk-perf" aria-hidden="true"></div>
       <div class="tk-maps"><a class="amap" href="https://uri.amap.com/marker?position=116.322033,39.894912&amp;name=%E5%8C%97%E4%BA%AC%E8%A5%BF%E7%AB%99&amp;src=china2026&amp;coordinate=gaode&amp;callnative=1" data-ios="iosamap://viewMap?sourceApplication=china2026&amp;poiname=%E5%8C%97%E4%BA%AC%E8%A5%BF%E7%AB%99&amp;lat=39.894912&amp;lon=116.322033&amp;dev=0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Beijing West</a><a class="amap" href="https://uri.amap.com/marker?position=108.938757,34.376660&amp;name=%E8%A5%BF%E5%AE%89%E5%8C%97%E7%AB%99&amp;src=china2026&amp;coordinate=gaode&amp;callnative=1" data-ios="iosamap://viewMap?sourceApplication=china2026&amp;poiname=%E8%A5%BF%E5%AE%89%E5%8C%97%E7%AB%99&amp;lat=34.376660&amp;lon=108.938757&amp;dev=0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Xi'an North</a></div>
-      <div class="tk-actions"><a class="tk-btn primary" data-from="北京西" href="https://www.12306.cn/en/left-ticket.html?fs=Beijingxi%28%u5317%u4EAC%u897F%29,BXP&amp;ts=Xianbei%28%u897F%u5B89%u5317%29,EAY&amp;date=2026-12-20" data-ios-web="https://kyfw.12306.cn/otn/leftTicket/init?linktypeid=dc&amp;fs=%E5%8C%97%E4%BA%AC%E8%A5%BF,BXP&amp;ts=%E8%A5%BF%E5%AE%89%E5%8C%97,EAY&amp;date=2026-12-20&amp;flag=N,N,Y" data-app="cn.12306://" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="3.5" width="11" height="12" rx="2.5"/><path d="M6.5 10h11M9.5 19.5l1.3-4M14.5 19.5l-1.3-4"/></svg><span>Open 12306</span></a><a class="tk-link" href="https://www.12306.cn/en/left-ticket.html?fs=Beijingxi%28%u5317%u4EAC%u897F%29,BXP&amp;ts=Xianbei%28%u897F%u5B89%u5317%29,EAY&amp;date=2026-12-20" data-ios-web="https://kyfw.12306.cn/otn/leftTicket/init?linktypeid=dc&amp;fs=%E5%8C%97%E4%BA%AC%E8%A5%BF,BXP&amp;ts=%E8%A5%BF%E5%AE%89%E5%8C%97,EAY&amp;date=2026-12-20&amp;flag=N,N,Y" target="_blank" rel="noopener">12306 website, pre-filled ↗</a></div>
+      <div class="tk-actions"><a class="tk-btn primary" href="https://www.12306.cn/en/index.html" data-app="cn.12306://" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="13" rx="3"/><path d="M5 11h14M9 20l-2 2M15 20l2 2M8.5 14h.01M15.5 14h.01"/></svg><span>Open 12306</span></a><a class="tk-link" href="#boarding">At the station: step by step</a></div>
       <p class="tk-note">DiDi to <span class="zh">北京西站</span> · leave the hotel around 08:30</p>
+      <details class="tk-more fold"><summary>Booking details: fares and other trains</summary>
+      <p class="tk-was">On sale from <b>Sun 6 Dec</b>, two weeks before the train.</p>
+      <div class="tk-opt alt"><span class="tk-role">Booked</span><b class="tk-no">G365</b><span class="tk-t">09:55</span><span class="tk-line"><i>4h 10m</i></span><span class="tk-t">14:05</span></div>
+      <div class="tk-fares"><span>2nd <b>¥587</b></span><span>1st <b>¥939</b></span><span>Business <b>¥1,945</b></span><button type="button" class="tk-copy" data-copy="G365">Copy G365</button></div>
+      <div class="tk-opt alt"><span class="tk-role">Backup</span><b class="tk-no">G353</b><span class="tk-t">12:55</span><span class="tk-line"><i>4h 13m</i></span><span class="tk-t">17:08</span></div>
+      <div class="tk-fares"><span>2nd <b>¥618</b></span><span>1st <b>¥988</b></span><span>Business <b>¥1,945</b></span><button type="button" class="tk-copy" data-copy="G353">Copy G353</button></div>
+      <div class="tk-actions"><a class="tk-btn primary" data-from="北京西" href="https://www.12306.cn/en/left-ticket.html?fs=Beijingxi%28%u5317%u4EAC%u897F%29,BXP&amp;ts=Xianbei%28%u897F%u5B89%u5317%29,EAY&amp;date=2026-12-20" data-ios-web="https://kyfw.12306.cn/otn/leftTicket/init?linktypeid=dc&amp;fs=%E5%8C%97%E4%BA%AC%E8%A5%BF,BXP&amp;ts=%E8%A5%BF%E5%AE%89%E5%8C%97,EAY&amp;date=2026-12-20&amp;flag=N,N,Y" data-app="cn.12306://" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="3.5" width="11" height="12" rx="2.5"/><path d="M6.5 10h11M9.5 19.5l1.3-4M14.5 19.5l-1.3-4"/></svg><span>Open 12306</span></a><a class="tk-link" href="https://www.12306.cn/en/left-ticket.html?fs=Beijingxi%28%u5317%u4EAC%u897F%29,BXP&amp;ts=Xianbei%28%u897F%u5B89%u5317%29,EAY&amp;date=2026-12-20" data-ios-web="https://kyfw.12306.cn/otn/leftTicket/init?linktypeid=dc&amp;fs=%E5%8C%97%E4%BA%AC%E8%A5%BF,BXP&amp;ts=%E8%A5%BF%E5%AE%89%E5%8C%97,EAY&amp;date=2026-12-20&amp;flag=N,N,Y" target="_blank" rel="noopener">12306 website, pre-filled ↗</a></div>
+      </details>
     </article>
     <article class="tk" id="tk-xa">
       <div class="tk-top">
@@ -2678,15 +2744,21 @@ p.sug { margin-top: 8px; }
         <div class="tk-mid"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="3.5" width="11" height="12" rx="2.5"/><path d="M6.5 10h11M9.5 19.5l1.3-4M14.5 19.5l-1.3-4"/></svg><span>Tue 22 Dec</span></div>
         <div class="tk-end r"><b>Chengdu</b><button type="button" class="tk-st zh" data-copy="成都东" aria-label="Copy 成都东">成都东<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg></button><button type="button" class="tk-code" data-copy="Chengdudong" aria-label="Copy Chengdudong">Chengdudong<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg></button></div>
       </div>
-      <div class="tk-sale"><span>Sale opens <b>Tue 8 Dec</b></span><span class="tk-count" data-open="2026-12-08"></span></div>
-      <div class="tk-opt main"><span class="tk-role">Main</span><b class="tk-no">G321</b><span class="tk-t">11:25</span><span class="tk-line"><i>3h 05m</i></span><span class="tk-t">14:30</span></div>
-      <div class="tk-fares"><span>2nd <b>¥300</b></span><span>1st <b>¥481</b></span><span>Business <b>¥940</b></span><button type="button" class="tk-copy" data-copy="G321">Copy G321</button></div>
-      <div class="tk-opt bk"><span class="tk-role">Backup</span><b class="tk-no">G1839</b><span class="tk-t">11:30</span><span class="tk-line"><i>3h 28m</i></span><span class="tk-t">14:58</span></div>
-      <div class="tk-fares"><span>2nd <b>¥285</b></span><span>1st <b>¥455</b></span><span>Business <b>¥829</b></span><button type="button" class="tk-copy" data-copy="G1839">Copy G1839</button></div>
+      <div class="tk-sale booked"><span class="tk-paid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Booked</span><span>Paid in the 12306 app</span></div>
+      <div class="tk-opt main got"><b class="tk-no">D1925</b><span class="tk-t">10:55</span><span class="tk-line"><i>3h 40m</i></span><span class="tk-t">14:35</span></div>
+      <p class="tk-seat">Carriage and seat: 12306 app, <b>Orders</b>, <b>Paid</b>. There is no paper ticket: the passport you booked with is the ticket.</p>
       <div class="tk-perf" aria-hidden="true"></div>
       <div class="tk-maps"><a class="amap" href="https://uri.amap.com/marker?position=108.938757,34.376660&amp;name=%E8%A5%BF%E5%AE%89%E5%8C%97%E7%AB%99&amp;src=china2026&amp;coordinate=gaode&amp;callnative=1" data-ios="iosamap://viewMap?sourceApplication=china2026&amp;poiname=%E8%A5%BF%E5%AE%89%E5%8C%97%E7%AB%99&amp;lat=34.376660&amp;lon=108.938757&amp;dev=0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Xi'an North</a><a class="amap" href="https://uri.amap.com/marker?position=104.140947,30.628779&amp;name=%E6%88%90%E9%83%BD%E4%B8%9C%E7%AB%99&amp;src=china2026&amp;coordinate=gaode&amp;callnative=1" data-ios="iosamap://viewMap?sourceApplication=china2026&amp;poiname=%E6%88%90%E9%83%BD%E4%B8%9C%E7%AB%99&amp;lat=30.628779&amp;lon=104.140947&amp;dev=0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Chengdu East</a></div>
+      <div class="tk-actions"><a class="tk-btn primary" href="https://www.12306.cn/en/index.html" data-app="cn.12306://" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="13" rx="3"/><path d="M5 11h14M9 20l-2 2M15 20l2 2M8.5 14h.01M15.5 14h.01"/></svg><span>Open 12306</span></a><a class="tk-link" href="#boarding">At the station: step by step</a></div>
+      <p class="tk-note">DiDi to <span class="zh">西安北站</span> · leave the hotel around 09:30</p>
+      <details class="tk-more fold"><summary>Booking details: fares and other trains</summary>
+      <p class="tk-was">On sale from <b>Tue 8 Dec</b>, two weeks before the train. Booked <b>D1925</b> instead of the planned G321.</p>
+      <div class="tk-opt alt"><span class="tk-role">Planned</span><b class="tk-no">G321</b><span class="tk-t">11:25</span><span class="tk-line"><i>3h 05m</i></span><span class="tk-t">14:30</span></div>
+      <div class="tk-fares"><span>2nd <b>¥300</b></span><span>1st <b>¥481</b></span><span>Business <b>¥940</b></span><button type="button" class="tk-copy" data-copy="G321">Copy G321</button></div>
+      <div class="tk-opt alt"><span class="tk-role">Backup</span><b class="tk-no">G1839</b><span class="tk-t">11:30</span><span class="tk-line"><i>3h 28m</i></span><span class="tk-t">14:58</span></div>
+      <div class="tk-fares"><span>2nd <b>¥285</b></span><span>1st <b>¥455</b></span><span>Business <b>¥829</b></span><button type="button" class="tk-copy" data-copy="G1839">Copy G1839</button></div>
       <div class="tk-actions"><a class="tk-btn primary" data-from="西安北" href="https://www.12306.cn/en/left-ticket.html?fs=Xianbei%28%u897F%u5B89%u5317%29,EAY&amp;ts=Chengdudong%28%u6210%u90FD%u4E1C%29,ICW&amp;date=2026-12-22" data-ios-web="https://kyfw.12306.cn/otn/leftTicket/init?linktypeid=dc&amp;fs=%E8%A5%BF%E5%AE%89%E5%8C%97,EAY&amp;ts=%E6%88%90%E9%83%BD%E4%B8%9C,ICW&amp;date=2026-12-22&amp;flag=N,N,Y" data-app="cn.12306://" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="3.5" width="11" height="12" rx="2.5"/><path d="M6.5 10h11M9.5 19.5l1.3-4M14.5 19.5l-1.3-4"/></svg><span>Open 12306</span></a><a class="tk-link" href="https://www.12306.cn/en/left-ticket.html?fs=Xianbei%28%u897F%u5B89%u5317%29,EAY&amp;ts=Chengdudong%28%u6210%u90FD%u4E1C%29,ICW&amp;date=2026-12-22" data-ios-web="https://kyfw.12306.cn/otn/leftTicket/init?linktypeid=dc&amp;fs=%E8%A5%BF%E5%AE%89%E5%8C%97,EAY&amp;ts=%E6%88%90%E9%83%BD%E4%B8%9C,ICW&amp;date=2026-12-22&amp;flag=N,N,Y" target="_blank" rel="noopener">12306 website, pre-filled ↗</a></div>
-      <p class="tk-note">DiDi to <span class="zh">西安北站</span> · leave the hotel around 10:00</p>
+      </details>
     </article>
     <article class="tk" id="tk-cd">
       <div class="tk-top">
@@ -2694,15 +2766,21 @@ p.sug { margin-top: 8px; }
         <div class="tk-mid"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="3.5" width="11" height="12" rx="2.5"/><path d="M6.5 10h11M9.5 19.5l1.3-4M14.5 19.5l-1.3-4"/></svg><span>Thu 24 Dec</span></div>
         <div class="tk-end r"><b>Yangshuo</b><button type="button" class="tk-st zh" data-copy="阳朔" aria-label="Copy 阳朔">阳朔<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg></button><button type="button" class="tk-code" data-copy="Yangshuo" aria-label="Copy Yangshuo">Yangshuo<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg></button></div>
       </div>
-      <div class="tk-sale"><span>Sale opens <b>Thu 10 Dec</b></span><span class="tk-count" data-open="2026-12-10"></span><span class="tk-flag">Only 2 direct trains</span></div>
-      <div class="tk-opt main"><span class="tk-role">Main</span><b class="tk-no">D1807</b><span class="tk-t">10:05</span><span class="tk-line"><i>6h 30m</i></span><span class="tk-t">16:35</span></div>
-      <div class="tk-fares"><span>2nd <b>¥479</b></span><span>1st <b>¥768</b></span><button type="button" class="tk-copy" data-copy="D1807">Copy D1807</button></div>
-      <div class="tk-opt bk"><span class="tk-role">Backup</span><b class="tk-no">D1822</b><span class="tk-t">07:41</span><span class="tk-line"><i>7h 35m</i></span><span class="tk-t">15:16</span></div>
-      <div class="tk-fares"><span>2nd <b>¥432</b></span><span>1st <b>¥691</b></span><button type="button" class="tk-copy" data-copy="D1822">Copy D1822</button></div>
+      <div class="tk-sale booked"><span class="tk-paid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Booked</span><span>Paid in the 12306 app</span></div>
+      <div class="tk-opt main got"><b class="tk-no">D1807</b><span class="tk-t">10:05</span><span class="tk-line"><i>6h 30m</i></span><span class="tk-t">16:35</span></div>
+      <p class="tk-seat">Carriage and seat: 12306 app, <b>Orders</b>, <b>Paid</b>. There is no paper ticket: the passport you booked with is the ticket.</p>
       <div class="tk-perf" aria-hidden="true"></div>
       <div class="tk-maps"><a class="amap" href="https://uri.amap.com/marker?position=104.140947,30.628779&amp;name=%E6%88%90%E9%83%BD%E4%B8%9C%E7%AB%99&amp;src=china2026&amp;coordinate=gaode&amp;callnative=1" data-ios="iosamap://viewMap?sourceApplication=china2026&amp;poiname=%E6%88%90%E9%83%BD%E4%B8%9C%E7%AB%99&amp;lat=30.628779&amp;lon=104.140947&amp;dev=0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Chengdu East</a><a class="amap" href="https://uri.amap.com/marker?position=110.568081,24.960139&amp;name=%E9%98%B3%E6%9C%94%E7%AB%99&amp;src=china2026&amp;coordinate=gaode&amp;callnative=1" data-ios="iosamap://viewMap?sourceApplication=china2026&amp;poiname=%E9%98%B3%E6%9C%94%E7%AB%99&amp;lat=24.960139&amp;lon=110.568081&amp;dev=0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Yangshuo</a></div>
+      <div class="tk-actions"><a class="tk-btn primary" href="https://www.12306.cn/en/index.html" data-app="cn.12306://" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="13" rx="3"/><path d="M5 11h14M9 20l-2 2M15 20l2 2M8.5 14h.01M15.5 14h.01"/></svg><span>Open 12306</span></a><a class="tk-link" href="#boarding">At the station: step by step</a></div>
+      <p class="tk-note">DiDi to <span class="zh">成都东站</span> · leave around 08:45</p>
+      <details class="tk-more fold"><summary>Booking details: fares and other trains</summary>
+      <p class="tk-was">On sale from <b>Thu 10 Dec</b>, two weeks before the train. Only 2 direct trains a day: be online when sales open, and join the waitlist (候补) at once if sold out.</p>
+      <div class="tk-opt alt"><span class="tk-role">Booked</span><b class="tk-no">D1807</b><span class="tk-t">10:05</span><span class="tk-line"><i>6h 30m</i></span><span class="tk-t">16:35</span></div>
+      <div class="tk-fares"><span>2nd <b>¥479</b></span><span>1st <b>¥768</b></span><button type="button" class="tk-copy" data-copy="D1807">Copy D1807</button></div>
+      <div class="tk-opt alt"><span class="tk-role">Backup</span><b class="tk-no">D1822</b><span class="tk-t">07:41</span><span class="tk-line"><i>7h 35m</i></span><span class="tk-t">15:16</span></div>
+      <div class="tk-fares"><span>2nd <b>¥432</b></span><span>1st <b>¥691</b></span><button type="button" class="tk-copy" data-copy="D1822">Copy D1822</button></div>
       <div class="tk-actions"><a class="tk-btn primary" data-from="成都东" href="https://www.12306.cn/en/left-ticket.html?fs=Chengdudong%28%u6210%u90FD%u4E1C%29,ICW&amp;ts=Yangshuo%28%u9633%u6714%29,YCZ&amp;date=2026-12-24" data-ios-web="https://kyfw.12306.cn/otn/leftTicket/init?linktypeid=dc&amp;fs=%E6%88%90%E9%83%BD%E4%B8%9C,ICW&amp;ts=%E9%98%B3%E6%9C%94,YCZ&amp;date=2026-12-24&amp;flag=N,N,Y" data-app="cn.12306://" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="3.5" width="11" height="12" rx="2.5"/><path d="M6.5 10h11M9.5 19.5l1.3-4M14.5 19.5l-1.3-4"/></svg><span>Open 12306</span></a><a class="tk-link" href="https://www.12306.cn/en/left-ticket.html?fs=Chengdudong%28%u6210%u90FD%u4E1C%29,ICW&amp;ts=Yangshuo%28%u9633%u6714%29,YCZ&amp;date=2026-12-24" data-ios-web="https://kyfw.12306.cn/otn/leftTicket/init?linktypeid=dc&amp;fs=%E6%88%90%E9%83%BD%E4%B8%9C,ICW&amp;ts=%E9%98%B3%E6%9C%94,YCZ&amp;date=2026-12-24&amp;flag=N,N,Y" target="_blank" rel="noopener">12306 website, pre-filled ↗</a></div>
-      <p class="tk-note">Be online when sales open; if sold out, join the waitlist (候补) at once. DiDi to <span class="zh">成都东站</span> · leave around 08:45</p>
+      </details>
     </article>
     <article class="tk" id="tk-ys">
       <div class="tk-top">
@@ -2738,6 +2816,91 @@ p.sug { margin-top: 8px; }
     </article>
     </div>
     <p class="foot">Times and prices from 12306 for the same weekday in late November (current timetable). Prices vary a little by demand. The app link is best-effort: if it doesn't open the 12306 app, the button falls back to the website.</p>
+  </section>
+<section class="stop" aria-labelledby="boarding">
+    <div class="stop-head"><h2 id="boarding">At the station</h2><span class="nights">from the door to your seat</span></div>
+    <ol class="rail-steps">
+      <li>
+        <h3>Before you leave the hotel</h3>
+        <p>Take the <b>passports you booked with</b>, the real ones: a photo or a copy is refused. There is nothing to print or collect.</p>
+        <p>Check the station name on the ticket, and be at the door <b>45 minutes before</b> the train. The railway's own minimum is 25 to 30 minutes, but the big stations have long walks.</p>
+      </li>
+      <li>
+        <h3>Entrance <span class="zh">进站口</span></h3>
+        <p>Follow <span class="zh">进站</span> (Departures). Your ID is checked at the door. Go to the <b>staffed lane</b> at the end of the row of gates: staff scan the passport. Most automatic gates only read Chinese ID cards; a few have a passport scanner.</p>
+        <p>You show no ticket: the passport is the ticket. If staff ask, open the order in the 12306 app.</p>
+        <div class="rail-key"><button type="button" class="rail-w" data-show="进站口" data-en="Entrance" data-py="jìn zhàn kǒu"><span class="zh">进站口</span><small>Entrance</small></button><button type="button" class="rail-w" data-show="人工通道" data-en="Staffed lane" data-py="rén gōng tōng dào"><span class="zh">人工通道</span><small>Staffed lane</small></button></div>
+      </li>
+      <li>
+        <h3>Security <span class="zh">安检</span></h3>
+        <p>Right after the ID check. Every bag and suitcase goes through the X-ray.</p>
+        <div class="rail-key"><button type="button" class="rail-w" data-show="安检" data-en="Security check" data-py="ān jiǎn"><span class="zh">安检</span><small>Security check</small></button></div>
+      </li>
+      <li>
+        <h3>Waiting hall <span class="zh">候车室</span></h3>
+        <p>Find your <b>train number</b> on the big board. The row gives the ticket gate (<span class="zh">检票口</span>) and the status. Go and sit near that gate.</p>
+        <div class="rail-board">
+          <div><span class="zh">正在候车</span><small>Waiting: the gate is not open yet</small></div>
+          <div class="go"><span class="zh">正在检票</span><small>Boarding: go now</small></div>
+          <div class="no"><span class="zh">停止检票</span><small>Gate closed</small></div>
+          <div><span class="zh">晚点</span><small>Delayed</small></div>
+        </div>
+        <p class="muted">The 12306 app shows the same board on its home screen: <span class="zh">车站大屏</span>.</p>
+        <div class="rail-key"><button type="button" class="rail-w" data-show="候车室" data-en="Waiting room" data-py="hòu chē shì"><span class="zh">候车室</span><small>Waiting room</small></button><button type="button" class="rail-w" data-show="检票口" data-en="Ticket gate" data-py="jiǎn piào kǒu"><span class="zh">检票口</span><small>Ticket gate</small></button></div>
+      </li>
+      <li>
+        <h3>Ticket gate <span class="zh">检票口</span></h3>
+        <p>The gate opens about <b>20 minutes before</b> departure when the train starts at your station, and about 10 minutes before the train arrives when it is passing through.</p>
+        <p>It <b>closes 3 to 5 minutes before departure</b>, at some stations earlier, and then nobody gets through, even with the train still at the platform.</p>
+        <p>Use the staffed lane again, at one end of the gate line, and hand over the passport.</p>
+        <ul class="rail-trains">
+          <li><b>G365</b><span>starts at Beijing West</span></li>
+          <li><b>D1925</b><span>starts at Xi'an North</span></li>
+          <li><b>D1807</b><span>passes through Chengdu East, there from about 09:51</span></li>
+          <li><b>G2929</b><span>passes through Yangshuo: a 2-minute stop</span></li>
+        </ul>
+      </li>
+      <li>
+        <h3>Platform <span class="zh">站台</span></h3>
+        <p>Your ticket gives the carriage and the seat: <span class="zh">05车 12A</span> is carriage 5, row 12, seat A.</p>
+        <p><b>Numbers on the platform floor</b> mark where each carriage door stops. There are several coloured sets, for trains of different lengths. The screen on the platform says which colour is your train's; if in doubt, show the ticket to the staff.</p>
+        <p>Stand at your number before the train comes in. At a station the train only passes through, it stops for a few minutes.</p>
+        <div class="rail-key"><button type="button" class="rail-w" data-show="站台" data-en="Platform" data-py="zhàn tái"><span class="zh">站台</span><small>Platform</small></button><button type="button" class="rail-w" data-show="车厢" data-en="Carriage" data-py="chē xiāng"><span class="zh">车厢</span><small>Carriage</small></button></div>
+      </li>
+      <li>
+        <h3>On the train</h3>
+        <p><b>Seats.</b> Second class is 3 + 2 across: A and F are windows, C and D aisles, B the middle. First class is 2 + 2: A and F windows, C and D aisles.</p>
+        <p><b>Suitcases.</b> Big ones go in the luggage rack at the end of the carriage, or behind the last row of seats. The shelf above the seats takes a medium case (about 24 inch). Board early: the racks fill up.</p>
+        <p class="muted">The rule is 20 kg per person and 130 cm for length + width + height per piece. Nobody weighs bags in practice.</p>
+      </li>
+      <li>
+        <h3>Arriving <span class="zh">出站口</span></h3>
+        <p>Follow <span class="zh">出站</span> (Exit). The passport is checked once more on the way out: staffed lane again.</p>
+        <div class="rail-key"><button type="button" class="rail-w" data-show="出站口" data-en="Exit" data-py="chū zhàn kǒu"><span class="zh">出站口</span><small>Exit</small></button></div>
+      </li>
+    </ol>
+    <div class="rail-ask">
+      <h3>Lost? Show this to staff</h3>
+      <button type="button" class="rail-q" data-show="请问这趟车在哪里检票？" data-py="Qǐngwèn zhè tàng chē zài nǎlǐ jiǎnpiào?" data-en="Where is the gate for this train?"><span>Where is the gate for this train?</span><span class="zh">请问这趟车在哪里检票？</span></button>
+      <button type="button" class="rail-q" data-show="请问我的车厢在哪里上车？" data-py="Qǐngwèn wǒ de chēxiāng zài nǎlǐ shàng chē?" data-en="Where do I board my carriage?"><span>Where do I board my carriage?</span><span class="zh">请问我的车厢在哪里上车？</span></button>
+      <button type="button" class="rail-q" data-show="请问护照走哪个通道？" data-py="Qǐngwèn hùzhào zǒu nǎge tōngdào?" data-en="Which lane is for passports?"><span>Which lane is for passports?</span><span class="zh">请问护照走哪个通道？</span></button>
+    </div>
+    <details class="howto fold">
+      <summary>Inside your stations</summary>
+      <ul class="rail-st">
+        <li><b>Beijing West</b> The waiting rooms are on the 2nd floor.</li>
+        <li><b>Xi'an North</b> Waiting hall and taxi drop-off on the 2nd floor, platforms on the 1st. Arriving: the exits are on level B1, the metro on B2.</li>
+        <li><b>Chengdu East</b> Waiting hall on the 2nd floor, platforms on the 1st. Cars drop at the east or the west square. Arriving: exits one floor below the platforms.</li>
+        <li><b>Yangshuo</b> A small station. Entrance on the ground floor, waiting hall and gates one floor up.</li>
+        <li><b>Shenzhen North</b> The metro is on the East Square side: exits A1 and A2.</li>
+      </ul>
+      <p class="muted">Floors come from travel guides and could not be double-checked for every station. Follow the signs.</p>
+    </details>
+    <details class="howto fold">
+      <summary>More words on signs</summary>
+      <div class="rail-key"><button type="button" class="rail-w" data-show="售票处" data-en="Ticket office" data-py="shòu piào chù"><span class="zh">售票处</span><small>Ticket office</small></button><button type="button" class="rail-w" data-show="改签" data-en="Change the ticket" data-py="gǎi qiān"><span class="zh">改签</span><small>Change the ticket</small></button><button type="button" class="rail-w" data-show="退票" data-en="Refund" data-py="tuì piào"><span class="zh">退票</span><small>Refund</small></button><button type="button" class="rail-w" data-show="准点" data-en="On time" data-py="zhǔn diǎn"><span class="zh">准点</span><small>On time</small></button><button type="button" class="rail-w" data-show="晚点" data-en="Delayed" data-py="wǎn diǎn"><span class="zh">晚点</span><small>Delayed</small></button><button type="button" class="rail-w" data-show="大件行李" data-en="Large luggage" data-py="dà jiàn xíng li"><span class="zh">大件行李</span><small>Large luggage</small></button><button type="button" class="rail-w" data-show="卫生间" data-en="Toilets" data-py="wèi shēng jiān"><span class="zh">卫生间</span><small>Toilets</small></button><button type="button" class="rail-w" data-show="开水" data-en="Hot water" data-py="kāi shuǐ"><span class="zh">开水</span><small>Hot water</small></button></div>
+    </details>
+    <p class="foot">Checked on 11 Dec 2026 against China Railway notices, the Ministry of Culture and Tourism's visitor guide, Seat61 and Trip.com. Gate closing times differ by station, and D1807 and G2929 timings are from the timetable: the board at the station always wins.</p>
   </section>
 <section class="stop" aria-labelledby="stations">
     <div class="stop-head"><h2 id="stations">Train stations</h2><span class="nights">Grey text is the 12306 spelling. DiDi and metro times are from that city’s hotel.</span></div>
@@ -2865,12 +3028,12 @@ p.sug { margin-top: 8px; }
       </div>
       <div class="risk-row">
         <div class="date">22 Dec<span class="dow">Tue</span></div>
-        <div class="body"><h3>Hotel → Xi'an North</h3><p class="muted">Weekday prediction 34–50 min for 15.8 km, worse in rush hour. Metro Line 2 is direct from Bell Tower in 43 min. If your train leaves from Xi'an Station (西安站) instead, it is a short 22 min.</p></div>
+        <div class="body"><h3>Hotel → Xi'an North</h3><p class="muted">Weekday prediction 34–50 min for 15.8 km, worse in rush hour, and leaving at 09:30 is the tail of it. Metro Line 2 is direct from Bell Tower in 43 min and never gets stuck.</p></div>
         <span class="level mid">Medium</span>
       </div>
       <div class="risk-row">
         <div class="date">24 Dec<span class="dow">Thu</span></div>
-        <div class="body"><h3>Hotel → Chengdu East</h3><p class="muted">The morning train you want falls in the weekday rush, and Chengdu roads clog easily. Metro Line 2 is direct from People's Park in 31 min, which makes it the safe choice.</p></div>
+        <div class="body"><h3>Hotel → Chengdu East</h3><p class="muted">The 10:05 train falls in the weekday rush, and Chengdu roads clog easily. Metro Line 2 is direct from People's Park in 31 min, which makes it the safe choice.</p></div>
         <span class="level high">High by car</span>
       </div>
       <div class="risk-row">
@@ -2889,7 +3052,7 @@ p.sug { margin-top: 8px; }
         <span class="level high">High</span>
       </div>
     </div>
-    <p class="foot">Arrival legs (from a station to the hotel) only cost time, so a DiDi is fine there. Plan to reach any station 30–45 min before departure for security and passport checks.</p>
+    <p class="foot">Arrival legs (from a station to the hotel) only cost time, so a DiDi is fine there. Plan to reach any station 45 min before departure for security and passport checks.</p>
   </section>
 <section class="stop" aria-labelledby="didi">
     <div class="stop-head"><h2 id="didi">DiDi with two big suitcases</h2><span class="nights">2 people · 2 × 20 kg</span></div>
@@ -2924,7 +3087,7 @@ p.sug { margin-top: 8px; }
       <section class="stop" aria-labelledby="about-version">
         <div class="stop-head"><h2 id="about-version">This version</h2></div>
         <div class="list">
-          <div class="row"><span>Updated</span><b id="app-updated" data-version="202611291043">29 Nov 2026, 10:43</b></div>
+          <div class="row"><span>Updated</span><b id="app-updated" data-version="202612111608">11 Dec 2026, 16:08</b></div>
           <div class="row"><span>Status</span><b id="net-status">Checking…</b></div>
           <div class="row"><span>Screen</span><b id="screen-info" class="mono">–</b></div>
           <div class="row"><button type="button" class="btn" id="check-btn">Check for updates</button></div>
@@ -3005,7 +3168,7 @@ p.sug { margin-top: 8px; }
     return n === 0 ? new Real(Real.now() + delta) : n === 1 ? new Real(a) : new Real(a, b, n > 2 ? c : 1, d || 0, e || 0, f || 0, g || 0);
   }
   Sim.prototype = Real.prototype; Sim.now = function () { return Real.now() + delta; }; Sim.parse = Real.parse; Sim.UTC = Real.UTC;
-  window.Date = Sim; window.china2026Sim = iso;
+  window.Date = Sim; window.china2026Sim = iso; window.china2026SimDelta = delta;
 })();
 // In-app navigation never adds browser history: swiping back from the screen edge then has nothing to go back to.
 window.goHash = function (h) {
@@ -3029,11 +3192,11 @@ document.addEventListener('click', function (e) {
   var FC = 'https://bookingticket.dpm.org.cn/';
   var T = [
     { id: 'rehearsal', at: '2026-11-28T20:00+08:00', kind: 'book', t: 'Rehearse the Forbidden City booking', d: 'Book Sat 5 Dec up to the payment page, then stop. Log in at 12:50 CPH.', a: [['Booking site', FC]] },
-    { id: 'tr-bj', at: '2026-12-06', kind: 'book', t: 'Book train G365 Beijing → Xi\'an', d: 'For Sun 20 Dec · backup G353. Sale time is per station: check it in the app the day before.', a: [['Train ticket', '#tk-bj']] },
-    { id: 'tr-xa', at: '2026-12-08', kind: 'book', t: 'Book train G321 Xi\'an → Chengdu', d: 'For Tue 22 Dec · backup G1839.', a: [['Train ticket', '#tk-xa']] },
+    { id: 'tr-bj', at: '2026-12-06', kind: 'book', done: true, t: 'Train G365 Beijing → Xi\'an', d: 'Booked and paid on 12306, for Sun 20 Dec, 09:55.', a: [['Train ticket', '#tk-bj']] },
+    { id: 'tr-xa', at: '2026-12-08', kind: 'book', done: true, t: 'Train D1925 Xi\'an → Chengdu', d: 'Booked and paid on 12306, for Tue 22 Dec, 10:55.', a: [['Train ticket', '#tk-xa']] },
     { id: 'probiotics', at: '2026-12-08', kind: 'task', t: 'Start taking the probiotics', d: 'One week before you fly. Take them every day and keep going through the trip.' },
     { id: 'panda', at: '2026-12-09', kind: 'book', t: 'Check the Panda Base pre-booking', d: 'Pre-booked on Trip.com for Wed 23 Dec, West Gate. The official tickets open today, so the order should change to "confirmed". Not confirmed by the evening? Cancel it and book directly.', a: [['Trip.com', 'https://www.trip.com/'], ['Book directly', '#links']] },
-    { id: 'tr-cd', at: '2026-12-10', kind: 'book', hot: 'Only 2 trains', t: 'Book train D1807 Chengdu → Yangshuo', d: 'For Thu 24 Dec · backup D1822. Be online at sale time; waitlist at once if sold out.', a: [['Train ticket', '#tk-cd']] },
+    { id: 'tr-cd', at: '2026-12-10', kind: 'book', done: true, t: 'Train D1807 Chengdu → Yangshuo', d: 'Booked and paid on 12306, for Thu 24 Dec, 10:05.', a: [['Train ticket', '#tk-cd']] },
     { id: 'fc-safe', at: '2026-12-10T20:00+08:00', kind: 'book', opt: 1, t: 'Forbidden City safety ticket for Thu 17', d: 'Optional backup in case Saturday sells out.', a: [['Booking site', FC]] },
     { id: 'fc', at: '2026-12-12T20:00+08:00', kind: 'book', hot: 'Sells out fast', t: 'Book the Forbidden City for Sat 19 Dec', d: 'Afternoon slot, both passports. Be logged in 15 min early.', a: [['Booking site', FC]] },
     { id: 'tam', at: '2026-12-12', kind: 'book', t: 'Book Tiananmen Square for Sat 19 Dec', d: 'WeChat mini program 天安门广场预约参观, morning slot.', a: [['How to', '#links']] },
@@ -3047,7 +3210,7 @@ document.addEventListener('click', function (e) {
     { id: 'sat19', at: '2026-12-19T08:00+08:00', kind: 'day', t: 'Mausoleum → Tiananmen → Forbidden City', d: 'Bring both passports. No bags in the Mausoleum. Palace on the afternoon slot.', a: [['Beijing days', '#s-bj']] },
     { id: 'go-bj', at: '2026-12-20T08:30+08:00', kind: 'day', t: 'Leave the hotel for Beijing West', d: 'G365 at 09:55 · DiDi Premier for the suitcases.', a: [['Train ticket', '#tk-bj']] },
     { id: 'terra-day', at: '2026-12-21T07:30+08:00', kind: 'day', t: 'Leave for the Terracotta Warriors', d: 'About 1 h east by DiDi: be there for the 08:30 opening and see Pit 1 first. Passports.', a: [['Xi\'an days', '#s-xa']] },
-    { id: 'go-xa', at: '2026-12-22T10:00+08:00', kind: 'day', t: 'Leave the hotel for Xi\'an North', d: 'G321 at 11:25.', a: [['Train ticket', '#tk-xa']] },
+    { id: 'go-xa', at: '2026-12-22T09:30+08:00', kind: 'day', t: 'Leave the hotel for Xi\'an North', d: 'D1925 at 10:55.', a: [['Train ticket', '#tk-xa']] },
     { id: 'panda-day', at: '2026-12-23T06:55+08:00', kind: 'day', t: 'Leave for the Panda Base West Gate', d: 'About 16 km, 25 min by DiDi at that hour: be at the gate by 07:30, it opens 08:00. Pandas are most active early.', a: [['Chengdu days', '#s-cd']] },
     { id: 'go-cd', at: '2026-12-24T08:45+08:00', kind: 'day', t: 'Leave the hotel for Chengdu East', d: 'D1807 at 10:05, arrives Yangshuo 16:35.', a: [['Train ticket', '#tk-cd']] },
     { id: 'car-ys', at: '2026-12-26T20:00+08:00', kind: 'day', t: 'Arrange tomorrow\'s car to Yangshuo station', d: 'Ask the hotel or pre-book a DiDi Premier for 09:45.', a: [['DiDi tips', '#didi']] },
@@ -3077,6 +3240,7 @@ document.addEventListener('click', function (e) {
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var showLater = false;
+  T.forEach(function (it) { try { if (it.done && localStorage.getItem('china2026:todo:' + it.id) === null) save(it.id, true); } catch (e) {} });
   window.china2026Todo = { T: T, done: function (id) { return load(id); } };
 
   function render() {
@@ -4230,8 +4394,20 @@ document.addEventListener('click', function (e) {
   function t(v) { return Math.round(v) + '°'; }
   var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   function pad(n) { return (n < 10 ? '0' : '') + n; }
-  var now = new Date();
-  var todayIso = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+  // The forecast is for China, so "today" and "this hour" are read on a China clock (UTC+8), whatever the phone is set to.
+  function chinaIso(ms) { return new Date(ms + 8 * 3600 * 1000).toISOString(); }
+  var todayIso = chinaIso(Date.now()).slice(0, 10);
+  // The real time, also while the trip-day simulator is on. A forecast stamped with a simulated (future) time
+  // once looked fresh for weeks and was never replaced.
+  function realNow() { return Date.now() - (window.china2026SimDelta || 0); }
+  var FRESH = 60 * 60 * 1000;
+  // "Now" for one city: the live reading while it is under an hour old, then the saved hourly forecast for this hour, else nothing.
+  function nowOf(f, fresh) {
+    if (fresh && f.current && f.current.temperature_2m != null) return { t: f.current.temperature_2m, c: f.current.weather_code };
+    var h = f.hourly, i = h && h.time ? h.time.indexOf(chinaIso(realNow()).slice(0, 13) + ':00') : -1;
+    if (i >= 0 && h.temperature_2m[i] != null) return { t: h.temperature_2m[i], c: h.weather_code ? h.weather_code[i] : null, est: true };
+    return null;
+  }
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
   function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
@@ -4249,6 +4425,8 @@ document.addEventListener('click', function (e) {
   }
   function render(d) {
     var list = d && d.list, aq = (d && d.aq) || [];
+    var age = d && d.at ? realNow() - d.at : -1, fresh = age >= 0 && age < FRESH;
+    todayIso = chinaIso(Date.now()).slice(0, 10);
     // Today overview, all cities.
     var box = document.getElementById('wx-today');
     if (box) {
@@ -4256,11 +4434,12 @@ document.addEventListener('click', function (e) {
         var f = list && list[i];
         var idx = f ? f.daily.time.indexOf(todayIso) : -1;
         if (f && idx >= 0) {
-          var k = kind(f.current ? f.current.weather_code : f.daily.weather_code[idx]);
-          var nowT = f.current ? t(f.current.temperature_2m) : '';
-          return '<div class="wx-city"><span class="wx-name">' + c.name + '</span>' + svg(k[0]) +
+          var cur = nowOf(f, fresh);
+          var k = kind(cur && cur.c != null ? cur.c : f.daily.weather_code[idx]);
+          var nowT = cur ? t(cur.t) : '—';
+          return '<div class="wx-city' + (cur ? '' : ' old') + '"><span class="wx-name">' + c.name + '</span>' + svg(k[0]) +
             '<b>' + nowT + '</b><span class="wx-hl">' + t(f.daily.temperature_2m_max[idx]) + ' / ' + t(f.daily.temperature_2m_min[idx]) + '</span><span class="wx-lab">' + k[1] + '</span>' +
-            (sunsetOf(f, todayIso) || aq[i] != null ? '<span class="wx-ex">' + (sunsetOf(f, todayIso) ? '<span>Sunset ' + sunsetOf(f, todayIso) + '</span>' : '') + aqHtml(aq[i]) + '</span>' : '') + '</div>';
+            (sunsetOf(f, todayIso) || (fresh && aq[i] != null) ? '<span class="wx-ex">' + (sunsetOf(f, todayIso) ? '<span>Sunset ' + sunsetOf(f, todayIso) + '</span>' : '') + (fresh ? aqHtml(aq[i]) : '') + '</span>' : '') + '</div>';
         }
         return '<div class="wx-city typ"><span class="wx-name">' + c.name + '</span>' + svg('cloud') +
           '<b>—</b><span class="wx-hl">' + c.typ[0] + '° / ' + c.typ[1] + '°</span><span class="wx-lab">typical</span></div>';
@@ -4286,15 +4465,14 @@ document.addEventListener('click', function (e) {
         }
         return '<div class="wx-day typ"><span>' + head + '</span>' + svg('cloud') + '<b>' + c.typ[0] + '°</b><span class="lo">' + c.typ[1] + '°</span><span class="rain">typ.</span></div>';
       }).join('');
-      var first = el.getAttribute('data-days').split(',')[0], sun = sunsetOf(f, first), air = aqHtml(aq[ci], true);
+      var first = el.getAttribute('data-days').split(',')[0], sun = sunsetOf(f, first), air = fresh ? aqHtml(aq[ci], true) : '';
       el.innerHTML = '<div class="wx-days">' + html + '</div>' + (sun || air ? '<div class="wx-more">' + (sun ? '<span>Sunset ' + sun + '</span>' : '') + air + '</div>' : '');
     });
     var st = document.getElementById('wx-status');
     if (st) {
       if (d && d.at) {
         var a = new Date(d.at);
-        var old = Date.now() - d.at > 6 * 3600 * 1000;
-        st.textContent = (old ? 'Saved forecast · ' : 'Live forecast · ') + a.getDate() + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][a.getMonth()] + ' ' + pad(a.getHours()) + ':' + pad(a.getMinutes());
+        st.textContent = (fresh ? 'Live · ' : 'Saved forecast · ') + a.getDate() + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][a.getMonth()] + ' ' + pad(a.getHours()) + ':' + pad(a.getMinutes());
       } else {
         st.textContent = 'Typical December weather';
       }
@@ -4305,10 +4483,12 @@ document.addEventListener('click', function (e) {
   render(saved);
   function refresh() {
     if (navigator.onLine === false) return;
-    if (saved && Date.now() - saved.at < 30 * 60 * 1000 && saved.aq && saved.list[0] && saved.list[0].daily.sunset) return;
+    var age = saved && saved.at ? realNow() - saved.at : -1;
+    if (saved && age >= 0 && age < 30 * 60 * 1000 && saved.aq && saved.list[0] && saved.list[0].daily.sunset && saved.list[0].hourly) return;
     var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + CITIES.map(function (c) { return c.lat; }).join(',') +
       '&longitude=' + CITIES.map(function (c) { return c.lon; }).join(',') +
-      '&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset' +
+      '&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code&forecast_hours=72' +
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset' +
       '&timezone=Asia%2FShanghai&forecast_days=16';
     var ctl = typeof AbortController === 'function' ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
@@ -4318,7 +4498,7 @@ document.addEventListener('click', function (e) {
       .then(function (j) {
         clearTimeout(timer);
         if (!j || !j.length) return;
-        saved = { at: Date.now(), list: j.map(function (x) { return { current: x.current, daily: x.daily }; }), aq: saved && saved.aq };
+        saved = { at: realNow(), list: j.map(function (x) { return { current: x.current, daily: x.daily, hourly: x.hourly }; }), aq: saved && saved.aq };
         save(saved);
         render(saved);
         // Air quality (US AQI) comes from a second free Open-Meteo service.
@@ -4333,7 +4513,9 @@ document.addEventListener('click', function (e) {
       .catch(function () { clearTimeout(timer); });
   }
   refresh();
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') refresh(); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { render(saved); refresh(); } });
+  window.addEventListener('online', refresh);
+  window.china2026Wx = { refresh: refresh, get: function () { return saved; } };
 })();
 (function () {
   // On iPhone, Amap buttons open the Amap app (iosamap://). If the app doesn't open, fall back to Amap's website.
@@ -4905,7 +5087,8 @@ document.querySelectorAll('.copy').forEach(function (btn) {
       for (var i = 0; i < cards.length; i++) { var n = cards[i].querySelector('.wx-name'); if (n && n.textContent === name) c = cards[i]; }
       if (!c) return '';
       var ic = c.querySelector('svg'), b = c.querySelector('b'), hl = c.querySelector('.wx-hl'), lab = c.querySelector('.wx-lab');
-      var typ = c.classList.contains('typ');
+      var typ = c.classList.contains('typ'), old = c.classList.contains('old');
+      if (old) return '<a class="hero-wx" href="#weather">' + (ic ? ic.outerHTML : '') + '<span>' + esc(name) + ' today</span><b>' + esc(hl ? hl.textContent : '') + '</b><i>' + esc(lab ? lab.textContent : '') + '</i></a>';
       return '<a class="hero-wx" href="#weather">' + (ic ? ic.outerHTML : '') + '<span>' + esc(name) + (typ ? ' in December' : ' now') + '</span><b>' + (typ ? esc(hl ? hl.textContent : '') : esc(b ? b.textContent : '') + ' · ' + esc(lab ? lab.textContent : '')) + '</b>' + (typ ? '' : '<i>' + esc(hl ? hl.textContent : '') + '</i>') + '</a>';
     }
     var clocks = '<div class="hero-clocks"><span><b>' + clock('Asia/Shanghai') + '</b> China</span><span><b>' + clock('Europe/Copenhagen') + '</b> Copenhagen</span></div>';
@@ -5081,12 +5264,18 @@ document.querySelectorAll('.copy').forEach(function (btn) {
 
   // ---------- Handy: emergency ----------
   function call(n, label, sub) { return '<a class="em-row" href="tel:' + n + '"><span class="em-n">' + n + '</span><span class="em-l"><b>' + label + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + I.phone + '</a>'; }
+  // A long (foreign) number: the name first, the number under it. Spaces are for reading only.
+  function callLong(n, label, sub) { return '<a class="em-row em-long" href="tel:' + n.replace(/\s/g, '') + '"><span class="em-l"><b>' + label + '</b><span class="em-num">' + n + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + I.phone + '</a>'; }
   function openEmergency() {
     var help = PHRASES[PHRASES.length - 1][1];
     var html = '<div class="ph-group"><h3>Mainland China</h3>' + call('110', 'Police') + call('120', 'Ambulance') + call('119', 'Fire') + '</div>' +
       '<div class="ph-group"><h3>Hong Kong</h3>' + call('999', 'Police, ambulance, fire') + '</div>' +
+      '<div class="ph-group"><h3>Travel insurance · IDA Forsikring</h3>' +
+        callLong('+45 44 68 82 00', 'Tryg Alarm', 'Illness, injury, hospital. Open 24 hours, every day.') +
+        callLong('+45 70 21 01 91', 'IDA Forsikring customer service', 'Mon–Thu 08–16, Fri 08–15 in Denmark: 15:00–23:00 in China, Fri to 22:00.') + '</div>' +
       '<div class="ph-group"><h3>Show this</h3>' + help.map(phraseRow).join('') + '</div>' +
-      '<p class="bs-note">Save your embassy and travel insurance numbers in your phone before you go. Keep a photo of your passport.</p>';
+      '<p class="bs-note">Call Tryg Alarm before you see a local doctor or clinic when you can: it can guarantee the payment to the hospital. Have your policy number ready. Tryg Alarm\'s email is alarm@tryg.dk.</p>' +
+      '<p class="bs-note">Save your embassy\'s number in your phone, and keep a photo of your passport.</p>';
     openSheet('Emergency', html);
   }
 
@@ -5158,7 +5347,7 @@ document.querySelectorAll('.copy').forEach(function (btn) {
      ['Offline maps and photos', 'data-offline', I.pin, 'download map photos pictures no internet save', 'Save maps and photos on this phone'],
      ['Phrases', 'data-handy="phrases"', I.chat, 'translate chinese say words language essentials', 'Show Chinese in big text'],
      ['Money converter', 'data-handy="money"', I.coin, 'currency exchange yuan kroner euro rate', 'Yuan, HK dollars, kroner, euros'],
-     ['Emergency numbers', 'data-handy="sos"', I.sos, 'police ambulance hospital help 110 120 999', 'Police, ambulance, fire'],
+     ['Emergency numbers', 'data-handy="sos"', I.sos, 'police ambulance hospital help 110 120 999 insurance tryg alarm ida forsikring doctor', 'Police, ambulance, fire, travel insurance'],
      ['Weather', 'data-goto="#weather"', I.arrow, 'forecast temperature rain air quality sunset', 'Trip tab'],
      ['Flights', 'data-goto="#flights"', I.arrow, 'plane airport copenhagen istanbul', 'Trip tab'],
      ['What to wear', 'data-goto="#wear"', I.arrow, 'clothes packing cold coat', 'Trip tab'],
@@ -5168,6 +5357,7 @@ document.querySelectorAll('.copy').forEach(function (btn) {
      ['Setup checklist', 'data-goto="#setup"', I.arrow, 'accounts passports register', 'To do tab'],
      ['Hotels', 'data-goto="#stay"', I.arrow, 'address check-in', 'Hotels tab'],
      ['Train tickets', 'data-goto="#trainguide"', I.arrow, '12306 seats waitlist', 'Transit tab'],
+     ['At the station: boarding a train', 'data-goto="#boarding"', I.arrow, 'platform gate passport security carriage seat luggage waiting hall check-in board exit 检票口 站台', 'Transit tab'],
      ['Stations', 'data-goto="#stations"', I.arrow, 'railway metro', 'Transit tab'],
      ['Traffic risk on travel days', 'data-goto="#traffic"', I.arrow, 'rush hour', 'Transit tab'],
      ['DiDi with suitcases', 'data-goto="#didi"', I.arrow, 'taxi luggage car type', 'Transit tab'],
@@ -5841,7 +6031,7 @@ document.querySelectorAll('.copy').forEach(function (btn) {
   };
   var NEXT = {
     bj: { tk: 'tk-bj', to: 'Xi\'an', leave: '08:30' },
-    xa: { tk: 'tk-xa', to: 'Chengdu', leave: '10:00' },
+    xa: { tk: 'tk-xa', to: 'Chengdu', leave: '09:30' },
     cd: { tk: 'tk-cd', to: 'Yangshuo', leave: '08:45' },
     ys: { tk: 'tk-ys', to: 'Shenzhen', leave: '09:45' },
     sz: { when: 'Tue 29 Dec', t: 'On to Hong Kong', d: 'DiDi to Luohu Port, cross the border on foot, then the MTR to Hung Hom', href: '#s-hk' },
@@ -5974,7 +6164,7 @@ document.querySelectorAll('.copy').forEach(function (btn) {
   // Train legs read the train from its ticket card (tk). leave = when to leave the hotel, go = how to reach the station, arr = station to the next hotel.
   var LEGS = [
     { date: '20 Dec', tk: 'tk-bj', to: 'xa', leave: '08:30', go: 'DiDi (32–62 min) or metro Line 8 then Line 7 (48 min)', arr: 'DiDi 34–55 min to the hotel, or metro Line 2 direct in 43 min' },
-    { date: '22 Dec', tk: 'tk-xa', to: 'cd', leave: '10:00', go: 'DiDi (34–55 min) or metro Line 2 from Bell Tower (43 min)', arr: 'DiDi about 37 min to the hotel, or metro Line 2 direct in 31 min' },
+    { date: '22 Dec', tk: 'tk-xa', to: 'cd', leave: '09:30', go: 'DiDi (34–55 min) or metro Line 2 from Bell Tower (43 min)', arr: 'DiDi about 37 min to the hotel, or metro Line 2 direct in 31 min' },
     { date: '24 Dec', tk: 'tk-cd', to: 'ys', leave: '08:45', go: 'Metro Line 2 from People\'s Park (31 min) is the safe choice in the morning rush; DiDi about 37 min', arr: 'Car about 55 min to the hotel: book a DiDi ahead or ask the hotel to send one' },
     { date: '27 Dec', tk: 'tk-ys', to: 'sz', leave: '09:45', go: 'Car, about 55 min: book it the night before', arr: 'Metro Line 5 to Hubei (湖贝), exit F, 45 min in all, or DiDi about 42 min' },
     { date: '29 Dec', steps: [
